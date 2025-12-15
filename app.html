@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS | Student Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #38b000;
+            --warning: #ff9e00;
+            --danger: #e63946;
+            --gray: #6c757d;
+            --gray-light: #e9ecef;
+            --border-radius: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== LOGIN PAGE STYLES ===== */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e9ff 100%);
+        }
+
+        .login-container {
+            display: flex;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background-color: white;
+        }
+
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-right {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .login-logo i {
+            font-size: 40px;
+            color: var(--accent);
+        }
+
+        .login-logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .login-welcome {
+            margin-bottom: 40px;
+        }
+
+        .login-welcome h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-welcome p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .login-features {
+            margin-top: 30px;
+        }
+
+        .login-features h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .feature-item i {
+            color: var(--accent);
+            font-size: 20px;
+        }
+
+        .login-form h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .input-with-icon input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .input-with-icon input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .demo-credentials {
+            background-color: var(--gray-light);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .demo-credentials h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .demo-credentials p {
+            margin-bottom: 5px;
+        }
+
+        .error-message {
+            background-color: rgba(230, 57, 70, 0.1);
+            color: var(--danger);
+            padding: 12px;
+            border-radius: var(--border-radius);
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        /* ===== DASHBOARD STYLES ===== */
+        .dashboard-page {
+            display: none;
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dashboard-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dashboard-logo i {
+            font-size: 32px;
+            color: var(--accent);
+        }
+
+        .dashboard-logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .user-role {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .logout-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Content */
+        .dashboard-main {
+            padding: 30px 0;
+        }
+
+        .welcome-section {
+            margin-bottom: 30px;
+        }
+
+        .welcome-card {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-card h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-card p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Stats Cards */
+        .stats-section {
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .stat-1 .stat-icon {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .stat-2 .stat-icon {
+            background-color: rgba(56, 176, 0, 0.1);
+            color: var(--success);
+        }
+
+        .stat-3 .stat-icon {
+            background-color: rgba(255, 158, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .stat-4 .stat-icon {
+            background-color: rgba(114, 9, 183, 0.1);
+            color: var(--secondary);
+        }
+
+        .stat-info h3 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        /* Modules Section */
+        .modules-section h2 {
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .module-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .module-header {
+            padding: 25px 25px 15px;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .module-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .module-description {
+            color: var(--gray);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .module-body {
+            padding: 20px 25px;
+        }
+
+        .module-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .module-duration, .module-due-date {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+        }
+
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--gray-light);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        .progress-complete {
+            background-color: var(--success);
+        }
+
+        .progress-in-progress {
+            background-color: var(--warning);
+        }
+
+        .progress-not-started {
+            background-color: var(--gray);
+        }
+
+        .module-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status-completed {
+            background-color: rgba(56, 176, 0, 0.1);
+            color: var(--success);
+        }
+
+        .status-in-progress {
+            background-color: rgba(255, 158, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .status-not-started {
+            background-color: rgba(108, 117, 125, 0.1);
+            color: var(--gray);
+        }
+
+        .module-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-start {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-start:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-continue {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-continue:hover {
+            background-color: #e68a00;
+        }
+
+        .btn-review {
+            background-color: var(--gray);
+            color: white;
+        }
+
+        .btn-review:hover {
+            background-color: #5a6268;
+        }
+
+        /* Footer */
+        .dashboard-footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 25px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 900px) {
+            .login-container {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .login-left, .login-right {
+                padding: 40px 30px;
+            }
+            
+            .stats-grid, .modules-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .user-profile {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .footer-links a {
+                margin: 0 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .login-left, .login-right {
+                padding: 30px 20px;
+            }
+            
+            .login-logo h1 {
+                font-size: 24px;
+            }
+            
+            .login-welcome h2 {
+                font-size: 22px;
+            }
+            
+            .stats-grid, .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .module-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== LOGIN PAGE ===== -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container fade-in">
+            <div class="login-left">
+                <div class="login-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>LearnPro LMS</h1>
+                </div>
+                
+                <div class="login-welcome">
+                    <h2>Welcome Back, Student!</h2>
+                    <p>Access your personalized learning dashboard, track progress, and complete assignments.</p>
+                </div>
+                
+                <div class="login-features">
+                    <h3>Platform Features</h3>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Track your learning progress</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-book-open"></i>
+                        <span>Access course modules</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Monitor completion stats</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>Earn completion certificates</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-right">
+                <div class="login-form">
+                    <h2>Student Login</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="studentId">Student ID</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="studentId" placeholder="Enter your student ID" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" placeholder="Enter your password" required>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="login-btn">
+                            <i class="fas fa-sign-in-alt"></i> Log In
+                        </button>
+                    </form>
+                    
+                    <div class="error-message" id="loginError">
+                        <i class="fas fa-exclamation-circle"></i> Invalid student ID or password. Please try again.
+                    </div>
+                    
+                    <div class="demo-credentials">
+                        <h4>Demo Credentials:</h4>
+                        <p><strong>Student ID:</strong> student123</p>
+                        <p><strong>Password:</strong> password123</p>
+                        <p><em>Try the second student: student456 / password456</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <div class="dashboard-page" id="dashboardPage">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="container header-content">
+                <div class="dashboard-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h1>LearnPro Student Dashboard</h1>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Alex Johnson</div>
+                        <div class="user-role">Computer Science Student</div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="container">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-card">
+                        <h2>Welcome back, <span id="welcomeName">Alex</span>!</h2>
+                        <p>You have <span id="pendingModules">3</span> modules in progress and <span id="dueSoon">2</span> due soon. Keep up the good work!</p>
+                    </div>
+                </section>
+                
+                <!-- Stats Section -->
+                <section class="stats-section">
+                    <div class="stats-grid">
+                        <div class="stat-card stat-1">
+                            <div class="stat-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalModules">12</h3>
+                                <p>Total Modules</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card stat-2">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="completedModules">5</h3>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card stat-3">
+                            <div class="stat-icon">
+                                <i class="fas fa-spinner"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="inProgressModules">3</h3>
+                                <p>In Progress</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card stat-4">
+                            <div class="stat-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="completionRate">42%</h3>
+                                <p>Overall Progress</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Modules Section -->
+                <section class="modules-section">
+                    <h2><i class="fas fa-list-ul"></i> My Learning Modules</h2>
+                    <div class="modules-grid" id="modulesGrid">
+                        <!-- Modules will be dynamically inserted here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="container footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>LearnPro LMS © 2023</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Help Center</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Sample data for learning modules
+        const modulesData = [
+            {
+                id: 1,
+                title: "Introduction to Programming",
+                description: "Learn the fundamentals of programming with Python. Covers variables, data types, loops, and functions.",
+                duration: "4 hours",
+                dueDate: "2023-10-15",
+                progress: 100,
+                status: "completed"
+            },
+            {
+                id: 2,
+                title: "Object-Oriented Programming",
+                description: "Master OOP concepts: classes, objects, inheritance, polymorphism, and encapsulation.",
+                duration: "6 hours",
+                dueDate: "2023-10-25",
+                progress: 65,
+                status: "in-progress"
+            },
+            {
+                id: 3,
+                title: "Data Structures",
+                description: "Understand essential data structures like arrays, linked lists, stacks, and queues.",
+                duration: "8 hours",
+                dueDate: "2023-11-05",
+                progress: 30,
+                status: "in-progress"
+            },
+            {
+                id: 4,
+                title: "Web Development Fundamentals",
+                description: "Learn HTML, CSS, and JavaScript to build interactive and responsive websites.",
+                duration: "10 hours",
+                dueDate: "2023-11-15",
+                progress: 0,
+                status: "not-started"
+            },
+            {
+                id: 5,
+                title: "Database Management",
+                description: "Introduction to SQL, database design, and data modeling with practical examples.",
+                duration: "7 hours",
+                dueDate: "2023-11-20",
+                progress: 0,
+                status: "not-started"
+            },
+            {
+                id: 6,
+                title: "Software Engineering Practices",
+                description: "Learn version control with Git, testing, debugging, and software development methodologies.",
+                duration: "5 hours",
+                dueDate: "2023-10-10",
+                progress: 100,
+                status: "completed"
+            }
+        ];
+
+        // Sample user data
+        const users = [
+            { 
+                id: "student123", 
+                name: "Alex Johnson", 
+                password: "password123",
+                program: "Computer Science",
+                pendingModules: 3,
+                dueSoon: 2
+            },
+            { 
+                id: "student456", 
+                name: "Maria Garcia", 
+                password: "password456",
+                program: "Data Science",
+                pendingModules: 4,
+                dueSoon: 1
+            }
+        ];
+
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const dashboardPage = document.getElementById('dashboardPage');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const userName = document.getElementById('userName');
+        const welcomeName = document.getElementById('welcomeName');
+        const pendingModules = document.getElementById('pendingModules');
+        const dueSoon = document.getElementById('dueSoon');
+        const totalModulesEl = document.getElementById('totalModules');
+        const completedModulesEl = document.getElementById('completedModules');
+        const inProgressModulesEl = document.getElementById('inProgressModules');
+        const completionRateEl = document.getElementById('completionRate');
+        const modulesGrid = document.getElementById('modulesGrid');
+
+        // Current user
+        let currentUser = null;
+
+        // Initialize app
+        function init() {
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('lmsCurrentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showDashboard();
+            }
+            
+            // Set up event listeners
+            loginForm.addEventListener('submit', handleLogin);
+            logoutBtn.addEventListener('click', handleLogout);
+            
+            // Render modules
+            renderModules();
+            updateDashboardStats();
+        }
+
+        // Handle login form submission
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const studentId = document.getElementById('studentId').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            // Validate credentials
+            const user = users.find(u => u.id === studentId && u.password === password);
+            
+            if (user) {
+                // Successful login
+                currentUser = user;
+                localStorage.setItem('lmsCurrentUser', JSON.stringify(user));
+                showDashboard();
+                loginError.style.display = 'none';
+                loginForm.reset();
+            } else {
+                // Failed login
+                loginError.style.display = 'block';
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('lmsCurrentUser');
+            showLoginPage();
+        }
+
+        // Show dashboard and hide login page
+        function showDashboard() {
+            loginPage.style.display = 'none';
+            dashboardPage.style.display = 'block';
+            
+            // Update user info
+            userName.textContent = currentUser.name;
+            welcomeName.textContent = currentUser.name.split(' ')[0];
+            pendingModules.textContent = currentUser.pendingModules;
+            dueSoon.textContent = currentUser.dueSoon;
+            
+            // Update dashboard with animation
+            document.querySelectorAll('.stat-card, .module-card').forEach(el => {
+                el.classList.add('fade-in');
+            });
+        }
+
+        // Show login page and hide dashboard
+        function showLoginPage() {
+            loginPage.style.display = 'flex';
+            dashboardPage.style.display = 'none';
+        }
+
+        // Render modules to the dashboard
+        function renderModules() {
+            modulesGrid.innerHTML = '';
+            
+            modulesData.forEach(module => {
+                const moduleCard = document.createElement('div');
+                moduleCard.className = 'module-card';
+                
+                // Determine status text and button
+                let statusText, statusClass, buttonText, buttonClass, progressClass;
+                
+                if (module.status === 'completed') {
+                    statusText = 'Completed';
+                    statusClass = 'status-completed';
+                    buttonText = 'Review';
+                    buttonClass = 'btn-review';
+                    progressClass = 'progress-complete';
+                } else if (module.status === 'in-progress') {
+                    statusText = 'In Progress';
+                    statusClass = 'status-in-progress';
+                    buttonText = 'Continue';
+                    buttonClass = 'btn-continue';
+                    progressClass = 'progress-in-progress';
+                } else {
+                    statusText = 'Not Started';
+                    statusClass = 'status-not-started';
+                    buttonText = 'Start';
+                    buttonClass = 'btn-start';
+                    progressClass = 'progress-not-started';
+                }
+                
+                moduleCard.innerHTML = `
+                    <div class="module-header">
+                        <div class="module-title">${module.title}</div>
+                        <div class="module-description">${module.description}</div>
+                    </div>
+                    <div class="module-body">
+                        <div class="module-status ${statusClass}">${statusText}</div>
+                        
+                        <div class="module-meta">
+                            <div class="module-duration">
+                                <i class="far fa-clock"></i> ${module.duration}
+                            </div>
+                            <div class="module-due-date">
+                                <i class="far fa-calendar-alt"></i> Due: ${module.dueDate}
+                            </div>
+                        </div>
+                        
+                        <div class="progress-container">
+                            <div class="progress-label">
+                                <span>Progress</span>
+                                <span>${module.progress}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill ${progressClass}" style="width: ${module.progress}%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="module-actions">
+                            <button class="action-btn ${buttonClass}" data-module-id="${module.id}">
+                                <i class="fas ${module.status === 'completed' ? 'fa-redo' : 'fa-play'}"></i>
+                                ${buttonText} Module
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                modulesGrid.appendChild(moduleCard);
+            });
+            
+            // Add event listeners to module buttons
+            document.querySelectorAll('.module-actions button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const moduleId = parseInt(this.getAttribute('data-module-id'));
+                    handleModuleAction(moduleId);
+                });
+            });
+        }
+
+        // Handle module button clicks
+        function handleModuleAction(moduleId) {
+            const module = modulesData.find(m => m.id === moduleId);
+            
+            if (module.status === 'not-started') {
+                // Start the module
+                module.status = 'in-progress';
+                module.progress = 10;
+                alert(`Starting "${module.title}" module. Good luck!`);
+            } else if (module.status === 'in-progress') {
+                // Continue the module
+                module.progress = Math.min(module.progress + 25, 100);
+                if (module.progress === 100) {
+                    module.status = 'completed';
+                    alert(`Congratulations! You've completed the "${module.title}" module.`);
+                } else {
+                    alert(`Continuing "${module.title}" module. Progress updated to ${module.progress}%.`);
+                }
+            } else {
+                // Review completed module
+                alert(`Reviewing "${module.title}" module. All content is available for revision.`);
+            }
+            
+            // Update the UI
+            renderModules();
+            updateDashboardStats();
+        }
+
+        // Update dashboard statistics
+        function updateDashboardStats() {
+            const total = modulesData.length;
+            const completed = modulesData.filter(m => m.status === 'completed').length;
+            const inProgress = modulesData.filter(m => m.status === 'in-progress').length;
+            const totalProgress = modulesData.reduce((sum, m) => sum + m.progress, 0);
+            const avgProgress = Math.round(totalProgress / total);
+            
+            totalModulesEl.textContent = total;
+            completedModulesEl.textContent = completed;
+            inProgressModulesEl.textContent = inProgress;
+            completionRateEl.textContent = `${avgProgress}%`;
+            
+            // Update user stats
+            if (currentUser) {
+                currentUser.pendingModules = inProgress;
+                localStorage.setItem('lmsCurrentUser', JSON.stringify(currentUser));
+                pendingModules.textContent = inProgress;
+            }
+        }
+
+        // Initialize the app when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
